@@ -1,0 +1,24 @@
+import librosa
+import librosa.display
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Đường dẫn file WAV (dùng raw string để khỏi lỗi \)
+file_path = r"C:\duannhathongminh\CodePy\ban_ghi_am.wav"
+
+# Load âm thanh, giữ nguyên tần số lấy mẫu gốc
+signal, fs = librosa.load(file_path, sr=None)
+
+print("Tần số lấy mẫu (Hz):", fs)
+print("Số mẫu:", len(signal))
+
+# Tạo trục thời gian
+time = np.linspace(0, len(signal) / fs, num=len(signal))
+
+# Vẽ dạng sóng
+plt.figure()
+plt.plot(time, signal)
+plt.xlabel("Time (seconds)")
+plt.ylabel("Amplitude")
+plt.title("Waveform of ban_ghi_am.wav")
+plt.show()
