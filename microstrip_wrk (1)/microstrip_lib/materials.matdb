@@ -1,0 +1,12 @@
+<!DOCTYPE Materials>
+<Materials>
+    <Conductors>
+        <Conductor electron_path="" imag="" thermal_conductivity_in_z="" tnom="" thermal_conductivity="401" heat_capacity="2.49E+06" mur_imag="" tc2="" real="5.8e7 Siemens/m" name="Copper" mur_real="1" tc1="" parmtype="1"/>
+    </Conductors>
+    <Dielectrics>
+        <Dielectric electron_path="" thermal_conductivity_in_z="" er_real="9.6" loss_type="1" er_loss="" thermal_conductivity="25.25" heat_capacity="1.73E+06" er_imag="" mur_imag="" valuefreq="1 GHz" name="Alumina" mur_real="1" lowfreq="1 KHz" highfreq="1 THz"/>
+        <Dielectric electron_path="" thermal_conductivity_in_z="" er_real="4.7" loss_type="1" er_loss="0.002" thermal_conductivity="" heat_capacity="" er_imag="" mur_imag="" valuefreq="1 GHz" name="Dielectric_1" mur_real="1" lowfreq="1 KHz" highfreq="1 THz"/>
+    </Dielectrics>
+    <Semiconductors/>
+    <roughness/>
+</Materials>

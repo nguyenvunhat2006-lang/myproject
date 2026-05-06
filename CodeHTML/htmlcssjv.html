@@ -3,55 +3,792 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Học Cơ Bản</title>
-
+    <title>Học Siêu Tốc 427 Từ Vựng</title>
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        line-height: 1.6;
+      :root {
+        --p: #2563eb;
+        --s: #22c55e;
+        --e: #ef4444;
+        --bg: #f1f5f9;
       }
-      .anh-dep {
-        display: block;
-        margin: 20px auto; /* căn giữa */
-        width: 350px; /* kích thước ảnh */
-        max-width: 100%; /* responsive */
-        height: auto; /* không méo */
-        border-radius: 12px; /* bo góc */
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* đổ bóng */
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: var(--bg);
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        width: 100%;
+        max-width: 600px;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: #64748b;
+        font-weight: bold;
+        font-size: 14px;
+      }
+      .progress-container {
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 5px;
+        margin-bottom: 25px;
+        overflow: hidden;
+      }
+      #bar {
+        height: 100%;
+        background: var(--p);
+        width: 0%;
+        transition: 0.3s;
+      }
+      .word {
+        font-size: 32px;
+        font-weight: 800;
+        color: #1e293b;
+        margin: 20px 0;
+        min-height: 45px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .opt {
+        padding: 18px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        background: white;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 16px;
+        font-weight: 500;
+        outline: none;
+      }
+      .opt:hover {
+        border-color: var(--p);
+        background: #f8faff;
+      }
+      .right {
+        background: var(--s) !important;
+        color: white;
+        border-color: var(--s) !important;
+      }
+      .wrong {
+        background: var(--e) !important;
+        color: white;
+        border-color: var(--e) !important;
+        animation: shake 0.3s;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+      .final {
+        display: none;
+        padding: 40px 0;
+      }
+      .final h2 {
+        color: var(--s);
+        font-size: 28px;
       }
     </style>
   </head>
-
   <body>
-    <h1>Nội Dung Bài Học</h1>
-    <hr />
-    <img src="anhngauloi.PNG" alt="Anh Gốc" wight="300" height="300" /><br />
-    <ul>
-      <li>Menu item 1</li>
-      <li>
-        Menu item 2
-        <ol type="I">
-          <li>Menu item 2.1</li>
-          <li>
-            Menu item 2.2
-            <ol>
-              <li>Menu item 2.2.1</li>
-              <li>Menu item 2.2.2</li>
-              <li>Menu item 2.2.3</li>
-            </ol>
-          </li>
-          <li>Menu item 2.3</li>
-          <li>Menu item 2.4</li>
-        </ol>
-      </li>
-      <li>Menu item 3</li>
-      <li>Menu item 4</li>
-    </ul>
+    <div class="card">
+      <div id="game-ui">
+        <div class="header">
+          <span>Tiến độ: <span id="idx">1</span>/427</span>
+          <span>Đúng: <span id="correct-count">0</span></span>
+        </div>
+        <div class="progress-container"><div id="bar"></div></div>
+        <div class="word" id="en-word">Đang tải...</div>
+        <div class="grid" id="options"></div>
+        <p
+          style="
+            color: #94a3b8;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            font-style: italic;
+          "
+        >
+          Đúng tự chuyển câu • Sai chọn lại thoải mái
+        </p>
+      </div>
 
-    <!-- Ảnh -->
-    <img src="anhngauloi.PNG" alt="ảnh đẹp" class="anh-dep" />
-    <a href="#">Click vào tôi</a><br />
-    <a href="tel:0329628037">Liên hệ cho tôi</a><br />
-    <a href="mailto:nguyenvunhat2006@gmail.com">Gửi Mail cho tôi</a><br />
+      <div class="final" id="final-ui">
+        <h2>🎉 HOÀN THÀNH 427 TỪ!</h2>
+        <p>Bạn đã thuộc hết bộ từ vựng này rồi đấy.</p>
+        <button
+          onclick="location.reload()"
+          style="
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            background: var(--p);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+          "
+        >
+          HỌC LẠI TỪ ĐẦU
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const fullData = [
+        { en: "surround", vi: "vây quanh" },
+        { en: "laid out", vi: "bày ra" },
+        { en: "drape over", vi: "phủ lên" },
+        { en: "stool", vi: "ghế đẩu" },
+        { en: "napkin", vi: "khăn ăn" },
+        { en: "coil", vi: "cuộn, vòng" },
+        { en: "wheelbarrow", vi: "xe cút kít" },
+        { en: "chimney", vi: "ống khói" },
+        { en: "pitcher", vi: "phích nước / bình nước" },
+        { en: "bend (down)", vi: "cúi xuống" },
+        { en: "tie", vi: "buộc" },
+        { en: "monument", vi: "tượng đài" },
+        { en: "necklace", vi: "vòng cổ" },
+        { en: "bracelet", vi: "vòng tay" },
+        { en: "scatter", vi: "rải rác" },
+        { en: "carve", vi: "đục, chạm" },
+        { en: "steep", vi: "dốc" },
+        { en: "twist", vi: "uốn, xoắn" },
+        { en: "prune", vi: "cắt tỉa" },
+        { en: "spread", vi: "trải ra" },
+        { en: "pier", vi: "bến tàu" },
+        { en: "mound", vi: "đắp đống" },
+        { en: "fountain", vi: "đài phun nước" },
+        { en: "rail", vi: "lan can" },
+        { en: "apron", vi: "tạp dề" },
+        { en: "rack", vi: "giá" },
+        { en: "browse", vi: "lướt qua" },
+        { en: "march", vi: "diễu hành" },
+        { en: "commence", vi: "bắt đầu" },
+        { en: "widened", vi: "đã mở rộng" },
+        { en: "previous", vi: "trước đó" },
+        { en: "assigns", vi: "phân công" },
+        { en: "using bits", vi: "sử dụng các mảnh nhỏ" },
+        { en: "the sound", vi: "cắt" },
+        { en: "sharp edges", vi: "các cạnh sắc nhọn" },
+        { en: "glassmaker", vi: "thợ làm kính" },
+        { en: "intends", vi: "dự định" },
+        { en: "consistently", vi: "liên tục" },
+        { en: "proud of", vi: "tự hào về" },
+        { en: "moment", vi: "khoảnh khắc" },
+        { en: "congratulate", vi: "chúc mừng" },
+        { en: "gratefully", vi: "biết ơn" },
+        { en: "acknowledge", vi: "công nhận" },
+        { en: "farewell", vi: "lời tạm biệt" },
+        { en: "luncheon", vi: "tiệc trưa" },
+        { en: "cheer", vi: "cổ vũ" },
+        { en: "perhaps", vi: "có lẽ" },
+        { en: "saddened", vi: "buồn rầu" },
+        { en: "venue", vi: " địa điểm" },
+        { en: "childhood", vi: "tuổi thơ" },
+        { en: "plenty of", vi: "nhiều" },
+        { en: "thrive", vi: "phát triển mạnh" },
+        { en: "partner", vi: "cộng sự / đối tác" },
+        { en: "reprocessing", vi: "khắc xử" },
+        { en: "retractable", vi: "thụt vào" },
+        { en: "padded", vi: "đệm bọc / độ lót" },
+        { en: "general", vi: "tổng quát" },
+        { en: "absence", vi: "sự vắng mặt" },
+        { en: "nutritional", vi: "dinh dưỡng" },
+        { en: "soaps", vi: "xà phòng" },
+        { en: "lotions", vi: "kem dưỡng da" },
+        { en: "concept", vi: "khái niệm" },
+        { en: "texture", vi: "kết cấu" },
+        { en: "aromas", vi: "mùi nồng tỏa" },
+        { en: "harvested", vi: "để thu hoạch" },
+        { en: "peak", vi: "cao điểm" },
+        { en: "ripeness", vi: "độ chín" },
+        { en: "wilting", vi: "sắp héo" },
+        { en: "imagination", vi: "trí tưởng tượng" },
+        { en: "brochures", vi: "tờ gấp, quảng cáo" },
+        { en: "substitute", vi: "thay thế" },
+        { en: "demonstrates", vi: "chứng minh" },
+        { en: "closely", vi: "một cách chặt chẽ" },
+        { en: "maintains", vi: "duy trì" },
+        { en: "precision", vi: "độ chính xác" },
+        { en: "flourish", vi: "hưng thịnh" },
+        { en: "pressure", vi: "áp lực" },
+        { en: "strictly", vi: "một cách nghiêm ngặt" },
+        { en: "occur", vi: "xảy ra" },
+        { en: "significant", vi: "quan trọng" },
+        { en: "plunge", vi: "lao" },
+        { en: "want to lose", vi: "muốn giảm" },
+        { en: "queue", vi: "xếp hàng" },
+        { en: "decline", vi: "từ chối" },
+        { en: "apology", vi: "lời xin lỗi" },
+        { en: "clarification", vi: "làm rõ" },
+        { en: "ahead of", vi: "phía trước" },
+        { en: "mid-rest", vi: "nghỉ giữa giờ" },
+        { en: "upscale", vi: "cao cấp" },
+        { en: "eligible", vi: "đủ điều kiện" },
+        { en: "exclusive", vi: "độc quyền" },
+        { en: "economical", vi: "tiết kiệm" },
+        { en: "excessive", vi: "quá mức" },
+        { en: "wine", vi: "rượu vang" },
+        { en: "truffles", vi: "nấm truffles" },
+        { en: "chain", vi: "chuỗi" },
+        { en: "generating", vi: "tạo ra" },
+        { en: "none of the local", vi: "không có cái nào ở địa phương" },
+        { en: "farmers", vi: "nông dân" },
+        { en: "source", vi: "nguồn" },
+        { en: "mariner", vi: "đi biển" },
+        { en: "jungle", vi: "rừng rậm" },
+        { en: "compound", vi: "khu phức hợp" },
+        { en: "sailboat", vi: "thuyền buồm" },
+        { en: "spotting", vi: "phát hiện" },
+        { en: "dolphins", vi: "cá heo" },
+        { en: "indigenous", vi: "bản địa" },
+        { en: "archaeological", vi: "khảo cổ học" },
+        { en: "pyramid", vi: "kim tự tháp" },
+        { en: "ancient", vi: "cổ đại" },
+        { en: "barbecue", vi: "tiệc nướng" },
+        { en: "wonderful", vi: "tuyệt vời" },
+        { en: "grilled", vi: "nướng" },
+        { en: "satisfied", vi: "hài lòng" },
+        { en: "bottom", vi: "cái chậu" },
+        { en: "explanation", vi: "giải thích" },
+        { en: "globe", vi: "khối cầu" },
+        { en: "circling", vi: "xoay vòng" },
+        { en: "observing", vi: "quan sát" },
+        { en: "unpleasant", vi: "khó chịu" },
+        { en: "prerequisite", vi: "điều kiện tiên quyết" },
+        { en: "resistance", vi: "sự kháng cự" },
+        { en: "adversity", vi: "nghịch cảnh" },
+        { en: "deserve", vi: "xứng đáng" },
+        { en: "prioritize", vi: "ưu tiên" },
+        { en: "endeavor", vi: "nỗ lực cố gắng" },
+        { en: "navigation", vi: "sự điều hướng" },
+        { en: "tailored", vi: "được chỉnh theo yêu cầu" },
+        { en: "circulation desk", vi: "quầy lưu thông sách" },
+        { en: "match", vi: "phù hợp / khớp" },
+        { en: "spare", vi: "để dành / phục vụ" },
+        { en: "plastic surgery", vi: "thẩm mỹ" },
+        { en: "gourmet", vi: "cao cấp" },
+        { en: "transparency", vi: "sự minh bạch" },
+        { en: "seam", vi: "đường nối" },
+        { en: "enforced", vi: "được thực thi / bắt buộc" },
+        { en: "assertive", vi: "quyết đoán, tự tin" },
+        { en: "garment", vi: "quần áo" },
+        { en: "rigorous", vi: "khắt khe" },
+        { en: "mortgage", vi: "khoán thế chấp" },
+        { en: "distinctive", vi: "đặc biệt" },
+        { en: "sensational", vi: "gây ấn tượng" },
+        { en: "unveil", vi: "công bố, tiết lộ" },
+        { en: "adequate", vi: "đủ, thỏa đáng" },
+        { en: "intriguing", vi: "hấp dẫn, thu hút" },
+        { en: "conscious", vi: "có ý thức, nhận thức" },
+        { en: "vacuum", vi: "máy hút bụi" },
+        { en: "specific", vi: "cụ thể, rõ ràng" },
+        { en: "refine", vi: "tinh chỉnh" },
+        { en: "promenade", vi: "lối đi dạo" },
+        { en: "fine", vi: "tiền phạt" },
+        { en: "waive", vi: "miễn bỏ" },
+        { en: "antique", vi: "đồ cổ" },
+        { en: "steel beam", vi: "dầm thép" },
+        { en: "compartment", vi: "ngăn / khoang" },
+        { en: "critical", vi: "quan trọng" },
+        { en: "enhancement", vi: "sự cải thiện" },
+        { en: "severe", vi: "nghiêm trọng / khắc nghiệt" },
+        { en: "quota", vi: "chỉ tiêu" },
+        { en: "correspondence", vi: "thư từ" },
+        { en: "visible", vi: "có thể nhìn thấy" },
+        { en: "withstand", vi: "chịu đựng" },
+        { en: "harsh", vi: "khắc nghiệt" },
+        { en: "backup", vi: "bản sao lưu" },
+        { en: "spectacular", vi: "ấn tượng" },
+        { en: "appeal", vi: "sự hấp dẫn" },
+        { en: "yarn", vi: "sợi" },
+        { en: "accommodate", vi: "đáp ứng, cung cấp chỗ" },
+        { en: "tackle", vi: "giải quyết, khắc phục" },
+        { en: "retrieve", vi: "lấy lại, khôi phục" },
+        { en: "flat fee", vi: "phí cố định" },
+        { en: "on a regular basis", vi: "thường xuyên" },
+        { en: "portfolio", vi: "danh mục đầu tư" },
+        { en: "conform to", vi: "tuân theo" },
+        { en: "comply with", vi: "tuân thủ" },
+        { en: "abide by", vi: "tuân thủ, tuân theo" },
+        { en: "desire", vi: "mong muốn, khao khát" },
+        { en: "compile", vi: "biên soạn" },
+        { en: "attempt", vi: "cố gắng" },
+        { en: "reassurer", vi: "bảo đảm lại" },
+        { en: "assist", vi: "giúp đỡ" },
+        { en: "incur", vi: "gánh chịu" },
+        { en: "barricade", vi: "chắn, ngăn" },
+        { en: "unwind", vi: "thư giãn" },
+        { en: "imitate", vi: "bắt chước" },
+        { en: "take back", vi: "lấy lại" },
+        { en: "resume", vi: "tiếp tục" },
+        { en: "impose", vi: "áp đặt" },
+        { en: "relieve", vi: "làm dịu" },
+        { en: "accustomed to", vi: "quen với" },
+        { en: "sector", vi: "lĩnh vực" },
+        { en: "robust", vi: "mạnh mẽ" },
+        { en: "simultaneously", vi: "đồng thời" },
+        { en: "costume", vi: "quần áo" },
+        { en: "in light of", vi: "xét đến" },
+        { en: "mistakenly", vi: "một cách nhầm lẫn" },
+        { en: "cubicle", vi: "ô làm việc" },
+        { en: "correspond to", vi: "tương ứng với" },
+        { en: "state of the art", vi: "hiện đại nhất" },
+        { en: "strictly", vi: "nghiêm ngặt" },
+        { en: "behavior", vi: "hành vi" },
+        { en: "circumstances", vi: "hoàn cảnh" },
+        { en: "equally", vi: "một cách cân bằng" },
+        { en: "gradually", vi: "dần dần" },
+        { en: "prescription", vi: "đơn thuốc" },
+        { en: "excess", vi: "dư thừa" },
+        { en: "franchise", vi: "nhượng quyền" },
+        { en: "absolute", vi: "tuyệt đối" },
+        { en: "undeserved", vi: "không đáng" },
+        { en: "consistent", vi: "nhất quán" },
+        { en: "indefinitely", vi: "vô thời hạn" },
+        { en: "increment", vi: "sự gia tăng" },
+        { en: "enhancement", vi: "nâng cao" },
+        { en: "adverse", vi: "bất lợi" },
+        { en: "tolerant", vi: "khoan dung" },
+        { en: "mundane", vi: "bình thường" },
+        { en: "obligation", vi: "nghĩa vụ" },
+        { en: "sufficient", vi: "đầy đủ" },
+        { en: "aggressive", vi: "quyết đoán" },
+        { en: "manual", vi: "làm tay" },
+        { en: "densely", vi: "dày đặc" },
+        { en: "assume", vi: "đảm bảo" },
+        { en: "profound", vi: "sâu sắc" },
+        { en: "sincerely", vi: "chân thành" },
+        { en: "keystones", vi: "đá cặp cửa" },
+        { en: "prefabricated", vi: "được làm sẵn" },
+        { en: "competitors", vi: "đối thủ cạnh tranh" },
+        { en: "proprietor", vi: "chủ sở hữu" },
+        { en: "resistant", vi: "sức chống chịu" },
+        { en: "appropriate", vi: "phù hợp" },
+        { en: "sensitive", vi: "nhạy cảm" },
+        { en: "perpetual", vi: "vĩnh viễn" },
+        { en: "hectic", vi: "bận rộn" },
+        { en: "squeak", vi: "tiếng kêu" },
+        { en: "willingness", vi: "sẵn lòng" },
+        { en: "criteria", vi: "tiêu chí" },
+        { en: "nevertheless", vi: "tuy nhiên" },
+        { en: "with a drought", vi: "với hạn hán" },
+        { en: "cheerful", vi: "vui vẻ" },
+        { en: "strictly", vi: "nghiêm ngặt" },
+        { en: "politely", vi: "lịch sự" },
+        { en: "ultimately", vi: "cuối cùng" },
+        { en: "century", vi: "thế kỉ" },
+        { en: "abandon", vi: "bỏ rơi / từ bỏ" },
+        { en: "eject", vi: "đuổi ra / loại bỏ" },
+        { en: "person", vi: "người" },
+        { en: "popular attractions", vi: "điểm thu hút du lịch" },
+        { en: "interested", vi: "quan tâm" },
+        { en: "surprises", vi: "sự bất ngờ" },
+        { en: "attend", vi: "tham gia / tham dự" },
+        { en: "perhaps", vi: "có lẽ" },
+        { en: "intense", vi: "dữ dội / mãnh liệt" },
+        { en: "massive", vi: "to lớn / đồ sộ" },
+        { en: "sudden", vi: "đột ngột" },
+        { en: "intervals", vi: "khoảng thời gian" },
+        { en: "classifications", vi: "sự phân loại" },
+        { en: "detachments", vi: "sự tách rời" },
+        { en: "significant improvements", vi: "những cải thiện đáng kể" },
+        { en: "market profile", vi: "hồ sơ thị trường" },
+        { en: "take up", vi: "chiếm (thời gian/không gian)" },
+        { en: "as long as", vi: "miễn là" },
+        { en: "in advance", vi: "trước" },
+        { en: "service representatives", vi: "nhân viên chăm sóc khách hàng" },
+        { en: "primary contact", vi: "liên hệ chính" },
+        { en: "abundant", vi: "phong phú, dồi dào" },
+        { en: "online courses", vi: "khóa học trực tuyến" },
+        { en: "mysterious", vi: "bí ẩn" },
+        { en: "troubled", vi: "rắc rối / gặp khó khăn" },
+        { en: "problem", vi: "vấn đề" },
+        { en: "primary", vi: "chính / chủ yếu" },
+        { en: "conductors", vi: "người chỉ huy / người hướng dẫn" },
+        { en: "adversely", vi: "theo hướng bất lợi" },
+        { en: "flood", vi: "lũ lụt" },
+        { en: "attendance", vi: "sự tham dự / số người tham dự" },
+        { en: "as soon as", vi: "ngay khi" },
+        { en: "rapid", vi: "nhanh chóng" },
+        { en: "less occasional", vi: "ít khi xảy ra" },
+        { en: "propose", vi: "đề xuất" },
+        { en: "firm", vi: "công ty / vững chắc" },
+        { en: "stock on", vi: "tích trữ" },
+        { en: "board members", vi: "thành viên hội đồng" },
+        { en: "genesis", vi: "nguồn gốc / khởi đầu" },
+        { en: "pause", vi: "tạm dừng" },
+        { en: "refuse", vi: "từ chối" },
+        { en: "suspect", vi: "nghi ngờ" },
+        { en: "optimistic", vi: "lạc quan" },
+        { en: "wooden beam", vi: "xà gỗ" },
+        { en: "property", vi: "tài sản" },
+        { en: "deteriorated", vi: "bị xuống cấp" },
+        { en: "salvage", vi: "cứu vãn / tận dụng" },
+        { en: "badly", vi: "tệ / nghiêm trọng" },
+        { en: "always apart from", vi: "luôn tách khỏi" },
+        { en: "involved in", vi: "tham gia / liên quan" },
+        { en: "revisions", vi: "chỉnh sửa / cải tiến" },
+        { en: "likely", vi: "có khả năng" },
+        { en: "previously", vi: "trước đây" },
+        { en: "users", vi: "người dùng" },
+        { en: "presence", vi: "sự hiện diện" },
+        { en: "presented", vi: "được trình bày" },
+        { en: "several celebrities", vi: "một vài người nổi tiếng" },
+        { en: "presentable", vi: "gọn gàng / coi được" },
+        { en: "enthusiastically", vi: "một cách nhiệt tình" },
+        { en: "caused", vi: "gây ra" },
+        { en: "approved", vi: "được chấp thuận" },
+        { en: "practiced", vi: "luyện tập / thực hành" },
+        { en: "community participation", vi: "sự tham gia của cộng đồng" },
+        { en: "precisely", vi: "chính xác" },
+        { en: "entrepreneur", vi: "doanh nhân" },
+        { en: "upon", vi: "ngay khi / trên" },
+        { en: "onto", vi: "lên trên" },
+        { en: "patent", vi: "bằng sáng chế" },
+        { en: "invented", vi: "được phát minh" },
+        { en: "thus", vi: "do đó / vì vậy" },
+        { en: "prime destination", vi: "điểm đến chính" },
+        { en: "relatively", vi: "tương đối" },
+        { en: "especially", vi: "đặc biệt là" },
+        { en: "major problems", vi: "các vấn đề lớn" },
+        { en: "within", vi: "trong vòng" },
+        { en: "during", vi: "trong suốt" },
+        { en: "among", vi: "giữa / trong số" },
+        {
+          en: "normal business operations",
+          vi: "hoạt động kinh doanh bình thường",
+        },
+        { en: "be expected to", vi: "được mong đợi là" },
+        { en: "respectively", vi: "tương ứng" },
+        { en: "securely", vi: "một cách an toàn" },
+        { en: "refuse", vi: "từ chối" },
+        { en: "states", vi: "các bang / các trạng thái" },
+        { en: "clarify", vi: "làm rõ" },
+        { en: "extremely", vi: "cực kỳ" },
+        { en: "explicitly", vi: "một cách rõ ràng" },
+        { en: "whereas", vi: "trong khi (đối lập)" },
+        { en: "older locations", vi: "các địa điểm cũ" },
+        { en: "apart from", vi: "ngoài ra / tách khỏi" },
+        { en: "owing to", vi: "do / bởi vì" },
+        { en: "further", vi: "xa hơn / thêm nữa" },
+        { en: "periods", vi: "giai đoạn / khoảng thời gian" },
+        { en: "per evaluation", vi: "theo đánh giá" },
+        { en: "inscription", vi: "sự khắc chữ / ghi chép" },
+        { en: "expectation", vi: "sự kỳ vọng" },
+        { en: "throughout the region", vi: "khắp khu vực" },
+        { en: "steady", vi: "ổn định" },
+        { en: "costly emergency repairs", vi: "sửa chữa khẩn cấp tốn kém" },
+        { en: "preserved", vi: "được bảo tồn" },
+        { en: "acknowledged", vi: "được công nhận" },
+        { en: "distinct", vi: "riêng biệt" },
+        { en: "distinction", vi: "sự phân biệt" },
+        { en: "as much as", vi: "nhiều như / lên đến" },
+        { en: "simulate", vi: "mô phỏng" },
+        { en: "instead", vi: "thay vì" },
+        { en: "likewise", vi: "tương tự" },
+        { en: "suddenly", vi: "đột nhiên" },
+        { en: "online portal", vi: "cổng trực tuyến" },
+        { en: "billing system", vi: "hệ thống thanh toán" },
+        { en: "recreation office", vi: "văn phòng giải trí" },
+        { en: "quite", vi: "khá / hoàn toàn" },
+        { en: "reception", vi: "sự đón nhận / lễ tân" },
+        { en: "namely", vi: "cụ thể là" },
+        { en: "component", vi: "thành phần" },
+        { en: "adequate", vi: "đầy đủ / thỏa đáng" },
+        { en: "comprising", vi: "bao gồm" },
+        { en: "competent", vi: "có năng lực" },
+        { en: "aspire", vi: "khao khát / mong muốn" },
+        { en: "regretfully", vi: "đáng tiếc là" },
+        { en: "explicitly", vi: "rõ ràng" },
+        { en: "simultaneous", vi: "đồng thời" },
+        { en: "tentative", vi: "tạm thời" },
+        { en: "general", vi: "chung" },
+        { en: "priority", vi: "ưu tiên" },
+        { en: "casually", vi: "một cách thoải mái" },
+        { en: "sizable", vi: "khá lớn" },
+        { en: "circumstances", vi: "hoàn cảnh" },
+        { en: "bright", vi: "sáng sủa" },
+        { en: "average", vi: "trung bình" },
+        { en: "suitable", vi: "phù hợp" },
+        { en: "permanently", vi: "vĩnh viễn" },
+        { en: "equally", vi: "ngang nhau" },
+        { en: "gradually", vi: "dần dần" },
+        { en: "march", vi: "tiến hành / diễu hành" },
+        { en: "prescriptions", vi: "đơn thuốc / chỉ dẫn" },
+        { en: "list", vi: "danh sách" },
+        { en: "scenic", vi: "có cảnh đẹp" },
+        { en: "marginally", vi: "không đáng kể" },
+        { en: "indefinitely", vi: "vô thời hạn" },
+        { en: "enhancements", vi: "sự cải thiện" },
+        { en: "adversely", vi: "theo hướng tiêu cực" },
+        { en: "native", vi: "bản địa" },
+        { en: "notable", vi: "đáng chú ý" },
+        { en: "tolerant", vi: "khoan dung / chịu đựng tốt" },
+        { en: "preventively", vi: "mang tính phòng ngừa" },
+        { en: "standard", vi: "tiêu chuẩn" },
+        { en: "sincerely", vi: "chân thành" },
+        { en: "enthusiastically", vi: "nhiệt tình" },
+        { en: "sympathetic", vi: "thông cảm" },
+        { en: "chaotic", vi: "hỗn loạn" },
+        { en: "adapt", vi: "thích nghi" },
+        { en: "replicate", vi: "sao chép / tái tạo" },
+        { en: "consequence", vi: "hậu quả" },
+        { en: "willing", vi: "sẵn sàng" },
+        { en: "predict", vi: "dự đoán" },
+        { en: "consortium", vi: "liên minh / tập đoàn" },
+        { en: "properly answering", vi: "trả lời đúng cách" },
+        { en: "concept", vi: "khái niệm" },
+        { en: "hollow", vi: "rỗng" },
+        { en: "accurately", vi: "chính xác" },
+        { en: "cooperatively", vi: "hợp tác" },
+        { en: "exceeded", vi: "vượt quá" },
+        { en: "groundbreaking", vi: "mang tính đột phá" },
+        { en: "behave", vi: "cư xử" },
+        { en: "extend", vi: "mở rộng" },
+        { en: "awareness", vi: "nhận thức" },
+        { en: "nutritional", vi: "thuộc về dinh dưỡng" },
+        { en: "facilitate", vi: "tạo điều kiện" },
+        { en: "accumulated", vi: "tích lũy" },
+        { en: "paste products", vi: "sản phẩm dạng kem" },
+        { en: "specifying", vi: "chỉ rõ" },
+        { en: "thoroughly", vi: "kỹ lưỡng" },
+        { en: "transferred over", vi: "chuyển sang" },
+        { en: "pending", vi: "đang chờ xử lý" },
+        { en: "abundance", vi: "sự phong phú" },
+        { en: "obligation", vi: "nghĩa vụ" },
+        { en: "delicately", vi: "một cách tinh tế" },
+        { en: "densely", vi: "dày đặc" },
+        { en: "bargained", vi: "mặc cả" },
+        { en: "assumed", vi: "giả định / cho là" },
+        { en: "enforce", vi: "thực thi" },
+        { en: "mysteries", vi: "điều bí ẩn" },
+        { en: "strictly", vi: "nghiêm ngặt" },
+        { en: "bitterly", vi: "cay đắng" },
+        { en: "created spreadsheets", vi: "tạo bảng tính" },
+        { en: "irrigation", vi: "tưới tiêu" },
+        { en: "dominantly", vi: "chủ yếu, phần lớn" },
+        { en: "precisely", vi: "chính xác" },
+        { en: "hiring purposes", vi: "mục đích tuyển dụng" },
+        { en: "achieved certification", vi: "đạt được chứng chỉ" },
+        { en: "reasonable", vi: "hợp lý, phù hợp" },
+        { en: "equivalent to", vi: "tương đương với" },
+        {
+          en: "adapting measures",
+          vi: "các biện pháp thích nghi / điều chỉnh",
+        },
+        { en: "cargo loads", vi: "tải trọng hàng hóa" },
+        { en: "aspect of", vi: "khía cạnh của" },
+        { en: "outside", vi: "bên ngoài" },
+        { en: "adopt", vi: "áp dụng" },
+        { en: "standards", vi: "tiêu chuẩn" },
+        { en: "institutions", vi: "tổ chức / cơ quan" },
+        { en: "bridge", vi: "cây cầu / kết nối" },
+        { en: "existing structure", vi: "cơ cấu / cấu trúc hiện có" },
+        { en: "state licenses", vi: "giấy phép của bang / nhà nước" },
+        { en: "be obligated to attend", vi: "bắt buộc phải tham dự" },
+        { en: "urged", vi: "được thúc giục / kêu gọi" },
+
+        { en: "departmental restructuring", vi: "tái cơ cấu phòng ban" },
+        { en: "nonrecyclables", vi: "rác không thể tái chế" },
+        { en: "trash cans", vi: "thùng rác" },
+        { en: "agricultural", vi: "(thuộc) nông nghiệp" },
+        { en: "crop harvests", vi: "mùa vụ / thu hoạch mùa màng" },
+        { en: "successor", vi: "người kế nhiệm" },
+        { en: "sponsored", vi: "được tài trợ" },
+        { en: "reserve", vi: "dự trữ / khu bảo tồn" },
+        { en: "such as", vi: "chẳng hạn như" },
+        { en: "distribution statewide", vi: "phân phối trên toàn bang" },
+        { en: "conservative", vi: "bảo thủ / thận trọng" },
+        {
+          en: "sets realistic sales goals",
+          vi: "đặt mục tiêu doanh số thực tế",
+        },
+        { en: "faithful", vi: "trung thành" },
+        { en: "weekly", vi: "hàng tuần" },
+        { en: "compact", vi: "gọn, nhỏ gọn" },
+        { en: "delighted to receive", vi: "rất vui khi nhận được" },
+        { en: "featured in", vi: "được giới thiệu / xuất hiện trong" },
+        { en: "eligible for", vi: "đủ điều kiện để" },
+        { en: "vision tests", vi: "kiểm tra thị lực" },
+        { en: "resume", vi: "sơ yếu lý lịch (CV)" },
+        { en: "case", vi: "trường hợp / vụ việc" },
+        { en: "proposed initiative", vi: "sáng kiến được đề xuất" },
+        { en: "outer suburbs", vi: "vùng ngoại ô" },
+        { en: "satellite communications", vi: "thông tin liên lạc vệ tinh" },
+        { en: "delegation of tasks", vi: "phân công nhiệm vụ" },
+        { en: "foundation", vi: "nền tảng / quỹ / móng" },
+        { en: "proceeds from", vi: "tiền thu được từ" },
+        { en: "equally divided", vi: "chia đều" },
+        { en: "the scope of", vi: "phạm vi của" },
+        { en: "internal corporate", vi: "nội bộ công ty / doanh nghiệp" },
+        { en: "damp cloth", vi: "khăn ẩm" },
+        { en: "soft brush", vi: "bàn chải mềm" },
+        { en: "sponges", vi: "bọt biển" },
+        { en: "utensils", vi: "dụng cụ" },
+        { en: "separately", vi: "riêng biệt" },
+        { en: "meanwhile", vi: "trong khi đó" },
+        { en: "nonstick surface", vi: "bề mặt chống dính" },
+        { en: "tough residue", vi: "cặn bẩn cứng đầu" },
+        { en: "entrusting", vi: "tin tưởng" },
+        { en: "convey", vi: "truyền tải" },
+        { en: "sketches", vi: "phác thảo" },
+        { en: "represents", vi: "đại diện cho" },
+        { en: "minimalist", vi: "tối giản" },
+        { en: "extent", vi: "mức độ" },
+        { en: "nonetheless", vi: "tuy nhiên" },
+        { en: "impression", vi: "ấn tượng" },
+        { en: "trustworthiness", vi: "đáng tin cậy" },
+        { en: "precision", vi: "sự chính xác" },
+        { en: "external", vi: "bên ngoài" },
+        { en: "arbitrary", vi: "tùy ý" },
+        { en: "indivisible", vi: "không thể chia cắt" },
+        { en: "undisclosed amount", vi: "số tiền không được tiết lộ" },
+        { en: "acquisition", vi: "sự mua lại" },
+        { en: "insiders", vi: "người nội bộ" },
+        { en: "speculated", vi: "suy đoán" },
+        { en: "plenty", vi: "nhiều" },
+        { en: "flagship", vi: "chủ lực" },
+        { en: "expressed enthusiasm", vi: "bày tỏ sự nhiệt tình" },
+
+        { en: "signature designs", vi: "các thiết kế đặc trưng" },
+        { en: "to us", vi: "đối với chúng tôi" },
+        { en: "small knots", vi: "các nút gỗ nhỏ" },
+        { en: "tiny nick", vi: "vết sứt nhỏ" },
+        { en: "imperfections", vi: "những khiếm khuyết" },
+        { en: "wall-mounted", vi: "gắn tường" },
+        { en: "oak", vi: "gỗ sồi" },
+        { en: "rails", vi: "đường ray" },
+        { en: "shelving system", vi: "hệ thống giá kệ" },
+        { en: "frees up floor space", vi: "giải phóng không gian sàn" },
+        { en: "curved", vi: "cong" },
+        { en: "customizable system", vi: "hệ thống tùy chỉnh" },
+        { en: "each piece unique", vi: "mỗi món đều độc quyền" },
+        { en: "on the contrary", vi: "ngược lại" },
+        { en: "regardless", vi: "bất kể" },
+        { en: "textiles", vi: "dệt may" },
+        { en: "scent", vi: "mùi hương" },
+        { en: "detach", vi: "tháo rời" },
+        { en: "power cord", vi: "dây nguồn" },
+        { en: "outlet", vi: "ổ cắm điện" },
+        { en: "hand wash", vi: "rửa bằng tay" },
+        { en: "soapy water", vi: "nước xà phòng" },
+        { en: "rinse", vi: "rửa sạch" },
+        { en: "pat", vi: "thấm khô" },
+        { en: "abrasive cleaners", vi: "chất tẩy rửa mạnh" },
+        { en: "scrape off", vi: "cạo sạch" },
+        { en: "submerged in", vi: "ngập trong" },
+        { en: "gently wipe", vi: "lau nhẹ nhàng" },
+
+        { en: "self-service", vi: "tự phục vụ" },
+        { en: "kiosk", vi: "quầy" },
+        { en: "agreed upon", vi: "được thống nhất" },
+        { en: "exceed", vi: "vượt quá" },
+        { en: "crew", vi: "đội ngũ" },
+        { en: "per hour", vi: "mỗi giờ" },
+        { en: "the same", vi: "giống nhau" },
+        { en: "served by", vi: "được phục vụ bởi" },
+        { en: "pastries", vi: "bánh ngọt" },
+        { en: "counter", vi: "quầy thu ngân" },
+        { en: "recent", vi: "gần đây" },
+        { en: "respondents", vi: "người trả lời" },
+        { en: "touch", vi: "chạm" },
+        { en: "brick-and-mortar", vi: "cửa hàng truyền thống" },
+        { en: "merchants", vi: "thương gia" },
+        { en: "physical stores", vi: "cửa hàng vật lý" },
+        { en: "presence", vi: "sự hiện diện" },
+        { en: "nothing beats", vi: "không gì tốt hơn" },
+        { en: "sense", vi: "cảm giác" },
+        { en: "preaches", vi: "rao giảng" },
+        { en: "parents", vi: "cha mẹ" },
+        { en: "occasions", vi: "dịp" },
+        { en: "our keynote speakers", vi: "diễn giả chính của chúng tôi" },
+        { en: "engaging", vi: "lôi cuốn" },
+        { en: "workforce", vi: "lực lượng lao động" },
+        { en: "convention center", vi: "trung tâm hội nghị" },
+        { en: "underground garage", vi: "hầm xe" },
+      ];
+
+      let quizSet = [...fullData].sort(() => Math.random() - 0.5);
+      let currentIdx = 0;
+      let correctTotal = 0;
+      let isTransitioning = false;
+
+      function render() {
+        if (currentIdx >= quizSet.length) {
+          document.getElementById("game-ui").style.display = "none";
+          document.getElementById("final-ui").style.display = "block";
+          return;
+        }
+
+        isTransitioning = false;
+        const item = quizSet[currentIdx];
+        document.getElementById("en-word").innerText = item.en;
+        document.getElementById("idx").innerText = currentIdx + 1;
+        document.getElementById("bar").style.width =
+          (currentIdx / quizSet.length) * 100 + "%";
+
+        let choices = [item.vi];
+        while (choices.length < 4) {
+          let r = fullData[Math.floor(Math.random() * fullData.length)].vi;
+          if (!choices.includes(r)) choices.push(r);
+        }
+        choices.sort(() => Math.random() - 0.5);
+
+        const container = document.getElementById("options");
+        container.innerHTML = "";
+        choices.forEach((text) => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.innerText = text;
+          b.onclick = () => check(b, text, item.vi);
+          container.appendChild(b);
+        });
+      }
+
+      function check(btn, selected, correct) {
+        if (
+          isTransitioning ||
+          btn.classList.contains("right") ||
+          btn.classList.contains("wrong")
+        )
+          return;
+
+        if (selected === correct) {
+          btn.classList.add("right");
+          correctTotal++;
+          document.getElementById("correct-count").innerText = correctTotal;
+          isTransitioning = true;
+
+          setTimeout(() => {
+            currentIdx++;
+            render();
+          }, 500);
+        } else {
+          btn.classList.add("wrong");
+        }
+      }
+
+      render();
+    </script>
   </body>
 </html>

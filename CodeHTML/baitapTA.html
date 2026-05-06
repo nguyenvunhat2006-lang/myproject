@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vocabulary Quiz</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+        background-color: #f4f4f9;
+      }
+      h2 {
+        color: #333;
+      }
+      #answers {
+        margin-top: 20px;
+      }
+      button {
+        padding: 12px 24px;
+        margin: 8px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .option {
+        display: block;
+        margin: 10px auto;
+        width: 350px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: 0.2s;
+      }
+      .option:hover {
+        background-color: #eef;
+      }
+      .correct {
+        background-color: #4caf50 !important;
+        color: white;
+      }
+      .wrong {
+        background-color: #f44336 !important;
+        color: white;
+      }
+      .nav {
+        margin-top: 30px;
+      }
+      .nav button {
+        background-color: #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="quiz-container">
+      <h2 id="question"></h2>
+      <div id="answers"></div>
+
+      <div class="nav">
+        <button onclick="prevQuestion()">⬅️ Câu trước</button>
+        <button onclick="loadQuestion()">🔄 Đổi đáp án</button>
+      </div>
+    </div>
+
+    <script>
+      // Dữ liệu đã được chuyển sang định dạng chuẩn của JavaScript
+      const quizData = [
+        { en: "fiscal management", vi: "quản lý tài chính" },
+        { en: "process substances", vi: "xử lý các chất" },
+        { en: "absolute", vi: "tuyệt đối" },
+        { en: "whether", vi: "liệu rằng" },
+        { en: "Actors", vi: "diễn viên" },
+        { en: "isolated areas", vi: "khu vực hẻo lánh" },
+        { en: "Crades", vi: "điểm số" },
+        { en: "Booked solid", vi: "đã đặt kín" },
+        { en: "Animated", vi: "hoạt họa / sôi nổi" },
+        { en: "Proximity", vi: "gần gũi / kế cận" },
+        { en: "judgment", vi: "sự phán quyết" },
+        { en: "settle dispute", vi: "giải quyết các cuộc tranh chấp" },
+        { en: "Purifiers", vi: "máy lọc" },
+        { en: "Authentic", vi: "xác thực" },
+        { en: "wait for greater", vi: "chờ đợi 1 điều lớn lao" },
+        { en: "Dominantly", vi: "chủ yếu" },
+        { en: "Reasonable", vi: "hợp lý" },
+        { en: "Equivalent to", vi: "tương đương với" },
+        { en: "Adopting measures", vi: "các biện pháp thích nghi" },
+        { en: "Aspect of", vi: "khía cạnh của" },
+        { en: "institutions", vi: "tổ chức / cơ quan" },
+        { en: "urged", vi: "kêu gọi" },
+        { en: "sturdy boots", vi: "đôi ủng" },
+        { en: "Revolutionize", vi: "cách mạng hóa" },
+        { en: "Seamlessly", vi: "1 cách liên tục" },
+        { en: "Factually", vi: "thực tế" },
+        { en: "Featured", vi: "được làm nổi bật" },
+        { en: "Namely", vi: "cụ thể là" },
+        { en: "Persists", vi: "kiên trì" },
+        { en: "Asserts", vi: "khẳng định" },
+        { en: "incur", vi: "gánh chịu" },
+        { en: "conductors", vi: "hướng dẫn" },
+        { en: "overlook", vi: "để ý tới" },
+        { en: "formal event", vi: "sự kiện trang trọng" },
+        { en: "Accountable", vi: "chịu trách nhiệm" },
+        { en: "sensible", vi: "hợp lý" },
+        { en: "Aware", vi: "nhận thức" },
+        { en: "Filming of", vi: "việc quay phim" },
+        { en: "follow specific", vi: "làm theo / cụ thể" },
+        { en: "acclaimed", vi: "được ca ngợi" },
+        { en: "critical to", vi: "quan trọng đối với" },
+        { en: "commonly", vi: "thông thường" },
+        { en: "evenly", vi: "1 cách đồng đều" },
+        { en: "accurate as possible", vi: "chính xác có thể" },
+        { en: "adopt advance", vi: "tiếp nhận sự tiến bộ" },
+        { en: "Abundant", vi: "phong phú / dồi dào" },
+        { en: "Prestigious", vi: "danh giá" },
+        { en: "tackled", vi: "giải quyết" },
+        { en: "conducive to", vi: "có lợi cho" },
+        { en: "as far as", vi: "theo như" },
+        { en: "Rapid", vi: "nhanh chóng" },
+        { en: "occasional", vi: "thỉnh thoảng" },
+        { en: "stuck in", vi: "bị kẹt vào" },
+        { en: "Forecasts", vi: "dự báo" },
+        { en: "deteriorated", vi: "bị hư hỏng" },
+        { en: "salvage", vi: "cứu hộ" },
+        { en: "Refining", vi: "tinh chế" },
+        { en: "Reformulate", vi: "điều chỉnh" },
+        { en: "Franchise", vi: "nhượng quyền" },
+        { en: "Absolute", vi: "tuyệt đối" },
+        { en: "undeterred", vi: "bất bại" },
+        { en: "adverse", vi: "bất lợi" },
+        { en: "tolerant", vi: "khoan dung" },
+        { en: "Mandane", vi: "nghĩa cũ" },
+        { en: "Aggressive", vi: "quyết đoán" },
+        { en: "Profound", vi: "sâu sắc" },
+        { en: "Prefabricated", vi: "được làm sẵn" },
+        { en: "Competent", vi: "có năng lực" },
+        { en: "Resistant", vi: "sức chống chịu" },
+        { en: "Perpetual", vi: "vĩnh viễn" },
+        { en: "Hectic", vi: "bận rộn" },
+        { en: "criteria", vi: "tiêu chí" },
+        { en: "such as", vi: "chẳng hạn như" },
+        { en: "conservative", vi: "bảo thủ" },
+        { en: "faithful", vi: "trung thành" },
+        { en: "Paste products", vi: "sản phẩm dạng kem" },
+        { en: "Specifying", vi: "chỉ rõ" },
+        { en: "Transferred over", vi: "diễn ra trong suốt" },
+        { en: "Pending", vi: "đang chờ xử lý" },
+        { en: "Abundance", vi: "nghĩa cũ" },
+        { en: "delicately", vi: "sắc sảo" },
+        { en: "Bargained", vi: "mặc cả" },
+        { en: "Enforce", vi: "thực thi" },
+        { en: "Mufflers", vi: "ống xả" },
+        { en: "Bitterly", vi: "cay đắng" },
+        { en: "States", vi: "ghi nhận" },
+        { en: "Explicitly", vi: "rõ ràng" },
+        { en: "Apart from", vi: "ngoài ra" },
+        { en: "inscriptions", vi: "điêu khắc" },
+        { en: "Persevered", vi: "kiên trì" },
+        { en: "Distance", vi: "dễ thấy" },
+        { en: "Formulate", vi: "đưa ra" },
+        { en: "Presence", vi: "sự có mặt" },
+        { en: "several", vi: "nhiều / vài" },
+        { en: "Practiced", vi: "luyện tập" },
+        { en: "Patent", vi: "bằng sáng chế" },
+        { en: "Invented", vi: "đã phát minh" },
+        { en: "Altogether", vi: "hoàn toàn" },
+        { en: "ultimately", vi: "cuối cùng" },
+        { en: "Abandon", vi: "rời bỏ" },
+        { en: "Resign", vi: "từ chức" },
+        { en: "Intense", vi: "đậm đặc" },
+        { en: "Massive", vi: "đồ sộ" },
+        { en: "Intervals", vi: "khoảng TG" },
+        { en: "Take up", vi: "nghỉ ngơi" },
+        { en: "Accoutrement", vi: "cao cấp" },
+        { en: "Seam", vi: "đường nối" },
+        { en: "Enforced", vi: "được thực thi / bắt buộc" },
+        { en: "Assertive", vi: "quyết đoán / tự tin" },
+        { en: "Rigorous", vi: "khắt khe" },
+        { en: "Mortgage", vi: "khoản thế chấp" },
+        { en: "sensational", vi: "gây ấn tượng mạnh" },
+        { en: "intriguing", vi: "hấp dẫn / thú vị" },
+        { en: "Conscious", vi: "có ý thức / nhận thức" },
+        { en: "Bright", vi: "sáng" },
+        { en: "Permanently", vi: "đáng kể" },
+        { en: "Adversely", vi: "bất lợi" },
+        { en: "Naive", vi: "ngây thơ" },
+        { en: "Tolerant", vi: "chịu đựng / khoan dung" },
+        { en: "Preventively", vi: "ngăn ngừa" },
+        { en: "Magnetic", vi: "từ tính" },
+        { en: "Predict", vi: "dự đoán" },
+        { en: "Quite", vi: "khá" },
+        { en: "Reception", vi: "tiệc chiêu đãi" },
+        { en: "Nameless", vi: "hấp dẫn" },
+        { en: "comforting", vi: "an ủi" },
+        { en: "Respectfully", vi: "rất tốt" },
+        { en: "Explicitly", vi: "rõ ràng" },
+        { en: "Simultaneously", vi: "đồng thời" },
+        { en: "Formal", vi: "chính thức" },
+        { en: "Casually", vi: "tình cờ" },
+        { en: "Consortium", vi: "liên minh" },
+        { en: "Property amenity", vi: "tiện nghi BĐS" },
+        { en: "Cooperatively", vi: "1 cách hợp tác" },
+        { en: "Reformulated", vi: "đã cải tiến" },
+        { en: "Native", vi: "bản địa" },
+        { en: "Compartment", vi: "ngăn / khoang" },
+        { en: "Severe", vi: "nghiêm trọng" },
+        { en: "Quota", vi: "chỉ tiêu" },
+        { en: "Correspondence", vi: "thư từ" },
+        { en: "Withstand", vi: "chịu đựng" },
+        { en: "Spectacular", vi: "ấn tượng / hùng vĩ" },
+        { en: "Favor", vi: "ân huệ" },
+        { en: "Tackle", vi: "giải quyết" },
+        { en: "Retrieve", vi: "lấy lại / khôi phục" },
+        { en: "Portfolio", vi: "danh mục đầu tư" },
+        { en: "Desire", vi: "mong muốn / khao khát" },
+        { en: "Attempt", vi: "sự cố gắng" },
+        { en: "Treasurer", vi: "thủ quỹ" },
+        { en: "Affix", vi: "gắn vào" },
+        { en: "Barricade", vi: "chướng ngại vật" },
+        { en: "Imitate", vi: "bắt chước" },
+        { en: "Impose", vi: "bắt buộc" },
+        { en: "Relieve", vi: "giảm nhẹ" },
+        { en: "Accustomed to", vi: "quen với" },
+        { en: "Robust", vi: "mạnh mẽ" },
+        { en: "simultaneously", vi: "đồng thời" },
+        { en: "in light of", vi: "xét đến" },
+        { en: "correspond to", vi: "tương ứng với" },
+        { en: "Circumstances", vi: "hoàn cảnh" },
+        { en: "Prerequisite", vi: "điều kiện tiên quyết" },
+        { en: "Resistance", vi: "sự kháng cự" },
+        { en: "adversity", vi: "nghịch cảnh" },
+        { en: "Deserve", vi: "xứng đáng" },
+        { en: "Endeavor", vi: "nỗ lực / cố gắng" },
+        { en: "Commence", vi: "bắt đầu" },
+        { en: "Sharp edges", vi: "các cạnh sắc nhọn" },
+        { en: "Intends", vi: "dự định" },
+        { en: "Be Proud of", vi: "tự hào về" },
+        { en: "Gratefully", vi: "biết ơn" },
+        { en: "Farewell", vi: "lời tạm biệt" },
+        { en: "Partner", vi: "cộng sự / đối tác" },
+        { en: "Refracting", vi: "khúc xạ" },
+        { en: "Retractable", vi: "thụt lại" },
+        { en: "General", vi: "tổng quan" },
+        { en: "Lotions", vi: "kem dưỡng da" },
+        { en: "Texture", vi: "kết cấu" },
+        { en: "Ripeness", vi: "độ chín" },
+        { en: "Substitute", vi: "thay thế" },
+        { en: "Demonstrates", vi: "chứng minh" },
+        { en: "Flourish", vi: "hưng thịnh" },
+        { en: "Pressure", vi: "áp lực" },
+        { en: "Queue", vi: "xếp hàng" },
+        { en: "Chain", vi: "chuỗi" },
+        { en: "Generating", vi: "tạo ra" },
+        { en: "Marinate", vi: "tẩm ướp" },
+        { en: "Jungle", vi: "rừng rậm" },
+        { en: "compound", vi: "khu phức hợp" },
+        { en: "Sporting", vi: "phổ biến / thể thao" },
+        { en: "Indigenous", vi: "bản địa" },
+        { en: "Pyramid", vi: "kim tự tháp" },
+        { en: "Barbecue", vi: "tiệc nướng" },
+        { en: "Grilled", vi: "nướng" },
+        { en: "Regime", vi: "chế độ" },
+        { en: "Promenade", vi: "tuyến phố đi bộ" },
+      ];
+
+      let currentQuestion = 0;
+
+      function loadQuestion() {
+        const questionEl = document.getElementById("question");
+        const answersEl = document.getElementById("answers");
+        answersEl.innerHTML = "";
+
+        if (currentQuestion >= quizData.length) {
+          questionEl.textContent = "🎉 Hoàn thành!";
+          return;
+        }
+
+        let correct = quizData[currentQuestion].vi;
+        questionEl.textContent = `Câu ${currentQuestion + 1}: ${quizData[currentQuestion].en}`;
+
+        let options = [correct];
+
+        // Lấy ngẫu nhiên 3 đáp án sai
+        while (options.length < 4) {
+          let random = quizData[Math.floor(Math.random() * quizData.length)].vi;
+          if (!options.includes(random)) options.push(random);
+        }
+
+        // Trộn đáp án
+        options.sort(() => Math.random() - 0.5);
+
+        options.forEach((option) => {
+          let btn = document.createElement("button");
+          btn.textContent = option;
+          btn.classList.add("option");
+
+          btn.onclick = () => {
+            if (option === correct) {
+              btn.classList.add("correct");
+              setTimeout(() => {
+                nextQuestion();
+              }, 600);
+            } else {
+              btn.classList.add("wrong");
+            }
+          };
+
+          answersEl.appendChild(btn);
+        });
+      }
+
+      function nextQuestion() {
+        if (currentQuestion < quizData.length - 1) {
+          currentQuestion++;
+          loadQuestion();
+        } else {
+          document.getElementById("question").textContent = "🎉 Hoàn thành!";
+          document.getElementById("answers").innerHTML =
+            "<button onclick='resetQuiz()'>Làm lại từ đầu</button>";
+        }
+      }
+
+      function prevQuestion() {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          loadQuestion();
+        }
+      }
+
+      function resetQuiz() {
+        currentQuestion = 0;
+        loadQuestion();
+      }
+
+      // Bắt đầu câu hỏi đầu tiên
+      loadQuestion();
+    </script>
+  </body>
+</html>

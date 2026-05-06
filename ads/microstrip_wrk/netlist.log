@@ -1,0 +1,60 @@
+; Top Design: "microstrip_lib:cell_1:schematic"
+; Netlisted using Hierarchy Policy: "Standard"
+
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no TopDesignName="microstrip_lib:cell_1:schematic" DcopOutputNodeVoltages=yes DcopOutputPinCurrents=yes DcopOutputAllSweepPoints=no DcopOutputDcopType=0
+Port:Term1  N__0 0 Num=1 Z=50 Ohm Noise=yes 
+Port:Term2  N__2 0 Num=2 Z=50 Ohm Noise=yes 
+S_Param:SP1 CalcS=yes CalcY=no CalcZ=no GroupDelayAperture=1e-4 FreqConversion=no FreqConversionPort=1 StatusLevel=2 CalcNoise=no SortNoise=0 BandwidthForNoise=1.0 Hz DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="SP1_stim" OutputPlan="SP1_Output" 
+
+SweepPlan: SP1_stim Start=1 GHz Stop=4 GHz Step=0.01 GHz 
+
+OutputPlan:SP1_Output \
+      Type="Output" \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2
+
+#load "python","LinearCollapse"
+Component Module="LinearCollapse" Type="ModelExtractor" NetworkRepresentation=2
+MLIN2:TL1  N__0 N__3 Subst="MSub1" W=a mm L=b mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLIN2:TL2  N__4 N__2 Subst="MSub1" W=a mm L=b mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MTEE_ADS:Tee1  N__3 N__7 N__16 Subst="MSub1" W1=a mm W2=1 mm W3=c mm 
+MLOC2:TL11  N__21 Subst="MSub1" W=a mm L=d mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLOC2:TL10  N__13 Subst="MSub1" W=a mm L=d mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLOC2:TL9  N__16 Subst="MSub1" W=a mm L=d mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLOC2:TL8  N__17 Subst="MSub1" W=a mm L=d mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MTEE_ADS:Tee2  N__23 N__24 N__13 Subst="MSub1" W1=0.4 mm W2=0.4 mm W3=c mm 
+MTEE_ADS:Tee3  N__26 N__25 N__17 Subst="MSub1" W1=0.4 mm W2=0.4 mm W3=c mm 
+MTEE_ADS:Tee4  N__27 N__4 N__21 Subst="MSub1" W1=1 mm W2=a mm W3=c mm 
+MTEE_ADS:Tee5  N__22 N__6 N__11 Subst="MSub1" W1=0.4 mm W2=0.4 mm W3=c mm 
+MLOC2:TL7  N__11 Subst="MSub1" W=a mm L=d mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+model MSub1 MSUB H=1.6 mm Er=4.7 Mur=1 Cond=5.8E+7 Hu=10 mm T=35 um TanD=0.002 Rough=5 um DielectricLossModel=1 FreqForEpsrTanD=1.0 GHz LowFreqForTanD=1.0 kHz HighFreqForTanD=1.0 THz RoughnessModel=2 
+
+a=3.06 notune{ 0.25 to 0.75 by 0.05 } opt{ 0.5 to 5 }
+d=34 notune{ 1.5 to 4.5 by 0.3 } opt{ 0.1 to 3 }
+b=17.5 notune{ 1.25 to 3.75 by 0.25 } opt{ 1 to 5 }
+c=2 notune{ 0.75 to 2.25 by 0.15 } opt{ 0.1 to 2 }
+
+Optim:"Optim1" OptimType="hpSeqLP" ErrorForm="seqLP" MaxIters=50 P=2 DesiredError=0.0 StatusLevel=4 FinalAnalysis="None" NormalizeGoals=yes SetBestValues=yes SaveSolns=yes SaveGoals=yes SaveOptimVars=no UpdateDataset=yes SaveNominal=no SaveAllIterations=no UseAllOptVars=yes UseAllGoals=yes SaveCurrentEF=no InitialTempControlMode=0 NumShootsPerIter=20 EnableCockpit=yes NormalizeError=yes SaveAllTrials=no UseAdvTermCriteria=no CostRelativeTol=1.0e-8 LimitOfContSmallImprovement=5 
+
+OptimGoal:OptimGoal1 Expr="dB(S11)" SimInstanceName="SP1" Weight=1 \
+IndepVar[1]="freq" \
+SpecLimitLine[1]="OptimGoal1_limit1" 
+SpecLimitLine:"OptimGoal1_limit1" Type="LessThan" Max=-10 Weight=1 \
+IndepVar[1]="freq" IndepMin[1]=2.39e+9 IndepMax[1]=2.49e+9 
+OptimGoal:OptimGoal2 Expr="dB(S21)" SimInstanceName="SP1" Weight=1 \
+IndepVar[1]="freq" \
+SpecLimitLine[1]="OptimGoal2_limit1" 
+SpecLimitLine:"OptimGoal2_limit1" Type="GreaterThan" Min=-2 Weight=1 \
+IndepVar[1]="freq" IndepMin[1]=2.39e+9 IndepMax[1]=2.49e+9 
+OptimGoal:OptimGoal3 Expr="dB(S21)" SimInstanceName="SP1" Weight=1 \
+IndepVar[1]="freq" \
+SpecLimitLine[1]="OptimGoal3_limit1" 
+SpecLimitLine:"OptimGoal3_limit1" Type="LessThan" Max=-20 Weight=20 \
+IndepVar[1]="freq" IndepMin[1]=2.65e+9 IndepMax[1]=4e+9 
+MLIN2:TL12  N__7 N__6 Subst="MSub1" W=0.4 mm L=b mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLIN2:TL13  N__22 N__23 Subst="MSub1" W=0.4 mm L=b mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLIN2:TL14  N__24 N__25 Subst="MSub1" W=0.4 mm L=b mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 
+MLIN2:TL15  N__26 N__27 Subst="MSub1" W=0.4 mm L=b mm Wall1=1.0E+30 mil Wall2=1.0E+30 mil Mod=1 

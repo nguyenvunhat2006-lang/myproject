@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Environment Dashboard (Static UI)</title>
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        margin: 20px;
+        background: #f4f4f9;
+        color: #333;
+      }
+      h2 {
+        color: #007bff;
+      }
+      .card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        margin: 15px auto;
+        width: 90%;
+        max-width: 450px;
+      }
+      .sensor-block {
+        margin-bottom: 15px;
+      }
+      .value {
+        font-size: 1.6em;
+        font-weight: bold;
+        margin: 5px 0;
+        color: #2a6496;
+      }
+      .bar-container {
+        width: 100%;
+        background: #e9ecef;
+        height: 22px;
+        border-radius: 8px;
+        margin-top: 5px;
+      }
+      .bar {
+        height: 100%;
+        border-radius: 8px;
+        transition: width 0.3s ease;
+        color: white;
+        text-align: center;
+        font-size: 0.8em;
+        line-height: 22px;
+      }
+      .button-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+      button {
+        font-size: 18px;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          transform 0.05s ease;
+        width: 100%;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      .on {
+        background: #28a745;
+        color: white;
+      }
+      .off {
+        background: #dc3545;
+        color: white;
+      }
+      footer {
+        margin-top: 20px;
+        font-size: 0.8em;
+        color: #777;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Environment Dashboard (Static UI)</h2>
+
+    <div class="card">
+      <div class="sensor-block">
+        <h3>Temperature</h3>
+        <div id="temp" class="value">25.0 °C</div>
+        <div class="bar-container">
+          <div
+            id="tempBar"
+            class="bar"
+            style="background: #dc3545; width: 50%"
+          ></div>
+        </div>
+        <p style="font-size: 0.8em"><span style="float: right">50°C</span></p>
+      </div>
+
+      <div class="sensor-block">
+        <h3>Humidity</h3>
+        <div id="hum" class="value">60 %</div>
+        <div class="bar-container">
+          <div
+            id="humBar"
+            class="bar"
+            style="background: #007bff; width: 60%"
+          ></div>
+        </div>
+        <p style="font-size: 0.8em"><span style="float: right">100%</span></p>
+      </div>
+
+      <div class="sensor-block">
+        <h3>Gas Concentration (0–4095)</h3>
+        <div id="gas" class="value">1200</div>
+        <div class="bar-container">
+          <div
+            id="gasBar"
+            class="bar"
+            style="background: #28a745; width: 30%"
+          ></div>
+        </div>
+        <p style="font-size: 0.8em"><span style="float: right">4095</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Relay Control (UI only)</h3>
+      <div class="button-grid">
+        <button id="btn1" class="off" onclick="toggleRelay(1)">
+          LED 1 (OFF)
+        </button>
+        <button id="btn2" class="off" onclick="toggleRelay(2)">
+          LED 2 (OFF)
+        </button>
+        <button id="btn3" class="off" onclick="toggleRelay(3)">
+          LED 3 (OFF)
+        </button>
+        <button id="btn4" class="off" onclick="toggleRelay(4)">
+          LED 4 (OFF)
+        </button>
+      </div>
+
+      <h3>UART LED Control (UI only)</h3>
+      <button id="uartBtn" class="off" onclick="toggleUARTLED()">
+        UART LED (OFF)
+      </button>
+    </div>
+
+    <footer>Static demo UI – click buttons to change color</footer>
+
+    <script>
+      function toggleRelay(id) {
+        const btn = document.getElementById("btn" + id);
+        const isOn = btn.classList.contains("on");
+
+        if (isOn) {
+          btn.className = "off";
+          btn.innerText = `LED ${id} (OFF)`;
+        } else {
+          btn.className = "on";
+          btn.innerText = `LED ${id} (ON)`;
+        }
+      }
+
+      function toggleUARTLED() {
+        const btn = document.getElementById("uartBtn");
+        const isOn = btn.classList.contains("on");
+
+        if (isOn) {
+          btn.className = "off";
+          btn.innerText = "UART LED (OFF)";
+        } else {
+          btn.className = "on";
+          btn.innerText = "UART LED (ON)";
+        }
+      }
+    </script>
+  </body>
+</html>
